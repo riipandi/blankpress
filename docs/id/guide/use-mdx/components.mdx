@@ -1,0 +1,51 @@
+---
+description: Gunakan Markdown, MDX, komponen React, dan komponen bawaan Rspress di halaman dokumentasi.
+---
+
+# MDX & Komponen React
+
+Rspress tidak hanya mendukung Markdown tetapi juga [MDX](https://mdxjs.com/), cara yang ampuh untuk mengembangkan konten.
+
+## Markdown
+
+MDX adalah superset dari Markdown, yang berarti Anda dapat menulis file Markdown seperti biasa. Contoh:
+
+```md
+# Hello world
+```
+
+## Menggunakan komponen
+
+Saat Anda ingin menggunakan komponen React dalam file Markdown, Anda harus menamai file dengan ekstensi `.mdx`.
+
+```mdx
+// docs/index.mdx
+import { CustomComponent } from './custom';
+
+# Hello world
+
+<CustomComponent />
+```
+
+## Menggunakan komponen bawaan Rspress
+
+import { Tabs, Tab } from '@rspress/core/theme';
+
+<Tabs>
+
+<Tab label="foo.js">
+
+```js
+console.log('foo');
+```
+
+</Tab>
+<Tab label="bar.js">
+
+```js
+console.log('bar');
+```
+
+</Tab>
+
+</Tabs>

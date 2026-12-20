@@ -19,10 +19,10 @@ export default defineConfig({
       description: 'A multilingual Rspress documentation site.',
     },
     {
-      lang: 'zh',
-      label: '简体中文',
-      title: '我的站点',
-      description: '一个多语言 Rspress 文档站点。',
+      lang: 'id',
+      label: 'Bahasa Indonesia',
+      title: 'Situs Saya',
+      description: 'Situs dokumentasi Rspress multibahasa.',
     },
   ],
   themeConfig: {

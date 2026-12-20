@@ -2,11 +2,11 @@
   {
     "type": "file",
     "name": "index",
-    "label": "API 概览"
+    "label": "Ikhtisar API"
   },
   {
     "type": "file",
     "name": "commands",
-    "label": "命令"
+    "label": "Perintah"
   }
 ]

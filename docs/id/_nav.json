@@ -1,6 +1,6 @@
 [
   {
-    "text": "指南",
+    "text": "Panduan",
     "link": "/guide/start/introduction",
     "activeMatch": "/guide/"
   },
@@ -10,7 +10,7 @@
     "activeMatch": "/api/"
   },
   {
-    "text": "文档",
+    "text": "Dokumentasi",
     "link": "https://rspress.rs/"
   }
 ]
