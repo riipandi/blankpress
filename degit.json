@@ -1,6 +1,13 @@
 [
     {
         "action": "remove",
-        "files": ["LICENSE", "README.md", "AGENTS.md", "netlify.toml"]
+        "files": [
+            ".agents",
+            "skills-lock.json",
+            "LICENSE",
+            "README.md",
+            "AGENTS.md",
+            "netlify.toml"
+        ]
     }
 ]
