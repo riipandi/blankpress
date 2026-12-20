@@ -6,6 +6,29 @@ description: Install BlankPress with Bun, run the dev server, build static outpu
 
 BlankPress is a project you edit directly; there is no generator command to run after you copy it.
 
+## Start from an AI prompt
+
+Paste this prompt into an AI coding agent and fill in the project details. It is written in English so it works consistently across models.
+
+```text title="Prompt"
+You are setting up a new documentation site with BlankPress, a minimal Rspress v2 starter template: https://github.com/riipandi/blankpress
+
+Project details:
+- Name: <PROJECT_NAME>
+- Tagline: <ONE_LINE_DESCRIPTION>
+- Repository: <GITHUB_REPO_URL>
+- Site URL: <SITE_URL>
+- Languages: English at /, Indonesian at /id/
+
+Steps:
+1. Scaffold BlankPress into this directory — docs/, theme/, docs/public/, i18n.json, rspress.config.ts, package.json, bun.lock, tsconfig.json, rslint.config.ts, .editorconfig, .oxfmtrc.json, .ncurc.json, and .gitignore — then run `bun install`. Use Bun for every command.
+2. Update `rspress.config.ts`: title, description, locale titles and descriptions, `socialLinks`, and `editLink.docRepoBaseUrl`. Keep `themeConfig.defaultLayout` and the pre-paint layout script intact.
+3. Replace the sample pages under `docs/en/` and `docs/id/` with my project's documentation, and update `_nav.json` and `_meta.json` so the header and sidebar match. Keep English at / and Indonesian at /id/.
+4. Rebrand `docs/public/logo.svg`, `logo-dark.svg`, and `favicon.svg` for the project, translate the UI strings in `i18n.json`, and keep the orange brand color (#ff5e00) unless I provide new colors.
+5. Rewrite `README.md` and `AGENTS.md` to describe this project instead of the template.
+6. Run `bun run build` and `bun run lint`, and fix any issues until both pass.
+```
+
 ## Requirements
 
 - [Bun](https://bun.sh/) — the scripts in `package.json` use it. Run commands with `bun run` as shown below.
@@ -63,29 +86,6 @@ theme/
 ```
 
 A page's URL follows its file path inside its language folder: `docs/en/guide/start/introduction.md` is `/guide/start/introduction`, and `docs/id/guide/start/introduction.md` is `/id/guide/start/introduction`.
-
-## Start from an AI prompt
-
-Paste this prompt into an AI coding agent and fill in the project details. It is written in English so it works consistently across models.
-
-```text title="Prompt"
-You are setting up a new documentation site with BlankPress, a minimal Rspress v2 starter template: https://github.com/riipandi/blankpress
-
-Project details:
-- Name: <PROJECT_NAME>
-- Tagline: <ONE_LINE_DESCRIPTION>
-- Repository: <GITHUB_REPO_URL>
-- Site URL: <SITE_URL>
-- Languages: English at /, Indonesian at /id/
-
-Steps:
-1. Scaffold BlankPress into this directory — docs/, theme/, docs/public/, i18n.json, rspress.config.ts, package.json, bun.lock, tsconfig.json, rslint.config.ts, .editorconfig, .oxfmtrc.json, .ncurc.json, and .gitignore — then run `bun install`. Use Bun for every command.
-2. Update `rspress.config.ts`: title, description, locale titles and descriptions, `socialLinks`, and `editLink.docRepoBaseUrl`. Keep `themeConfig.defaultLayout` and the pre-paint layout script intact.
-3. Replace the sample pages under `docs/en/` and `docs/id/` with my project's documentation, and update `_nav.json` and `_meta.json` so the header and sidebar match. Keep English at / and Indonesian at /id/.
-4. Rebrand `docs/public/logo.svg`, `logo-dark.svg`, and `favicon.svg` for the project, translate the UI strings in `i18n.json`, and keep the orange brand color (#ff5e00) unless I provide new colors.
-5. Rewrite `README.md` and `AGENTS.md` to describe this project instead of the template.
-6. Run `bun run build` and `bun run lint`, and fix any issues until both pass.
-```
 
 ## Make it yours
 
