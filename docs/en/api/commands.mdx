@@ -4,14 +4,17 @@ description: Command reference for the BlankPress package scripts — dev server
 
 # Commands
 
-The scripts in `package.json` wrap the `rspress` CLI and Rslint. Run them with Bun:
+The scripts in `package.json` wrap the `rspress` CLI, Rslint, Oxfmt, and npm-check-updates. Run them with Bun:
 
 | Script | Command | What it does |
 | --- | --- | --- |
 | `dev` | `bun run dev` | Start the local dev server with hot reload |
 | `build` | `bun run build` | Build the static site into `doc_build/` |
 | `preview` | `bun run preview` | Serve the production build locally |
+| `format` | `bun run format` | Format the codebase with Oxfmt |
+| `format:check` | `bun run format:check` | Check formatting without writing changes |
 | `lint` | `bun run lint` | Lint the theme and configuration with Rslint |
+| `update-deps` | `bun run update-deps` | Upgrade dependencies interactively via npm-check-updates |
 
 ## dev
 
@@ -65,3 +68,23 @@ bun run lint
 ```
 
 The repository's agent instructions in `AGENTS.md` use this command as the lint check.
+
+## format
+
+Format the theme, config, and root scripts with Oxfmt:
+
+```bash
+bun run format
+```
+
+Oxfmt reads its settings from `.oxfmtrc.json`; `docs/` and Markdown files are left untouched. Run `bun run format:check` to verify formatting without writing changes.
+
+## update-deps
+
+Upgrade the dependencies in `package.json` interactively with npm-check-updates:
+
+```bash
+bun run update-deps
+```
+
+The settings live in `.ncurc.json`, which uses Bun as the package manager and installs after selecting versions.

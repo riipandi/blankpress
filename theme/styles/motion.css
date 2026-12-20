@@ -46,7 +46,9 @@
 
   /* Search box. */
   html.bp-motion header.rp-nav .rp-search-button {
-    transition: border-color var(--bp-dur) ease, background-color var(--bp-dur) ease;
+    transition:
+      border-color var(--bp-dur) ease,
+      background-color var(--bp-dur) ease;
   }
 
   html.bp-motion header.rp-nav .rp-search-button:focus-visible {
@@ -58,7 +60,10 @@
   html.bp-motion .bp-display .bp-dropdown__button,
   html.bp-motion .bp-lang .bp-dropdown__button,
   html.bp-motion .bp-version .bp-dropdown__button {
-    transition: background-color var(--bp-dur) ease, color var(--bp-dur) ease, transform var(--bp-dur-fast) var(--bp-ease-out);
+    transition:
+      background-color var(--bp-dur) ease,
+      color var(--bp-dur) ease,
+      transform var(--bp-dur-fast) var(--bp-ease-out);
   }
 
   html.bp-motion .bp-icon-button:active,
@@ -78,7 +83,9 @@
 
   html.bp-motion .bp-dropdown__item,
   html.bp-motion .bp-choice {
-    transition: background-color var(--bp-dur) ease, color var(--bp-dur) ease;
+    transition:
+      background-color var(--bp-dur) ease,
+      color var(--bp-dur) ease;
   }
 
   html.bp-motion .bp-mobile-menu__panel:not([hidden]) {
@@ -89,7 +96,9 @@
      chevron and its rows open and close in BlankPress's own inline styles (a rotate and a grid-rows
      transition, both 200ms ease-out). */
   html.bp-motion .rp-sidebar-item {
-    transition: color var(--bp-dur) ease, background-color var(--bp-dur) ease;
+    transition:
+      color var(--bp-dur) ease,
+      background-color var(--bp-dur) ease;
   }
 
   /* The bars exist on every row at opacity 0 (same geometry as the active ones in index.css), so the
@@ -121,17 +130,23 @@
   }
 
   html.bp-motion .rp-sidebar-item--active::before,
-  html.bp-motion .rp-sidebar-item--group-item.rp-sidebar-item--active .rp-sidebar-item__left::before {
+  html.bp-motion
+    .rp-sidebar-item--group-item.rp-sidebar-item--active
+    .rp-sidebar-item__left::before {
     opacity: 1;
   }
 
   /* Content. */
   html.bp-motion .rp-doc a.rp-link:not(.rp-header-anchor) {
-    transition: text-decoration-color var(--bp-dur) ease, color var(--bp-dur) ease;
+    transition:
+      text-decoration-color var(--bp-dur) ease,
+      color var(--bp-dur) ease;
   }
 
   html.bp-motion .rp-doc :is(h1, h2, h3, h4, h5, h6) .rp-header-anchor {
-    transition: opacity var(--bp-dur-slow) var(--bp-ease-out), color var(--bp-dur) ease;
+    transition:
+      opacity var(--bp-dur-slow) var(--bp-ease-out),
+      color var(--bp-dur) ease;
   }
 
   /* The copy button fades in with the block, and stays for keyboard focus; the check swaps in. */
@@ -144,7 +159,10 @@
   }
 
   html.bp-motion .rp-code-button-group__icon {
-    transition: opacity var(--bp-dur) var(--bp-ease-out), transform var(--bp-dur) var(--bp-ease-out), color var(--bp-dur) ease;
+    transition:
+      opacity var(--bp-dur) var(--bp-ease-out),
+      transform var(--bp-dur) var(--bp-ease-out),
+      color var(--bp-dur) ease;
   }
 
   /* Outline: the marker is a pseudo-element BlankPress shows on the active item, not one that travels, so

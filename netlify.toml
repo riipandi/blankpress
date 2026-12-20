@@ -1,3 +1,37 @@
+[build.environment]
+NODE_VERSION = "24.21.0"
+BUN_VERSION = "1.5.0"
+TZ = "Asia/Jakarta"
+
 [build]
   command = "bun run build"
   publish = "doc_build"
+
+# Documents and generated `.md` files always revalidate. Netlify purges its
+# CDN on each deploy, so this costs a cheap conditional request and guarantees
+# fresh asset references.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+# Content-addressed CSS, JS, and font files.
+[[headers]]
+  for = "/static/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/favicon.svg"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/logo.svg"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/logo-dark.svg"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"

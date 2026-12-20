@@ -1,22 +1,22 @@
-import { IconArrowDown, Link, SvgWrapper } from '@rspress/core/theme-original';
-import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
+import { IconArrowDown, Link, SvgWrapper } from '@rspress/core/theme-original'
+import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
 
 export interface DropdownItem {
-  key: string;
-  text: string;
+  key: string
+  text: string
   // The current entry has no link: it is where the reader already is.
-  href?: string;
-  lang?: string;
+  href?: string
+  lang?: string
 }
 
 interface DropdownProps {
-  label: string;
-  trigger: ReactNode;
-  className?: string;
+  label: string
+  trigger: ReactNode
+  className?: string
   // A short list of links (the language and version switchers) ...
-  items?: DropdownItem[];
+  items?: DropdownItem[]
   // ... or a menu of `menuitemradio` buttons, which the arrow keys walk (the display settings).
-  menu?: ReactNode;
+  menu?: ReactNode
 }
 
 // A button that opens a short list, for the header's switchers and display settings. BlankPress's own
@@ -25,53 +25,59 @@ interface DropdownProps {
 // leaves it. A list of links is plain links in tab order; a menu moves focus onto its checked item and walks
 // its items with the arrow keys, Home, and End.
 export function Dropdown({ label, trigger, items, menu, className }: DropdownProps) {
-  const [open, setOpen] = useState(false);
-  const root = useRef<HTMLDivElement>(null);
-  const button = useRef<HTMLButtonElement>(null);
-  const listId = useId();
+  const [open, setOpen] = useState(false)
+  const root = useRef<HTMLDivElement>(null)
+  const button = useRef<HTMLButtonElement>(null)
+  const listId = useId()
 
   useEffect(() => {
-    if (!open) return;
+    if (!open) return
     const onPointerDown = (event: PointerEvent) => {
-      if (!root.current?.contains(event.target as Node)) setOpen(false);
-    };
+      if (!root.current?.contains(event.target as Node)) setOpen(false)
+    }
     const onKeyDown = (event: globalThis.KeyboardEvent) => {
-      if (event.key !== 'Escape') return;
-      setOpen(false);
-      button.current?.focus();
-    };
-    document.addEventListener('pointerdown', onPointerDown);
-    document.addEventListener('keydown', onKeyDown);
+      if (event.key !== 'Escape') return
+      setOpen(false)
+      button.current?.focus()
+    }
+    document.addEventListener('pointerdown', onPointerDown)
+    document.addEventListener('keydown', onKeyDown)
     return () => {
-      document.removeEventListener('pointerdown', onPointerDown);
-      document.removeEventListener('keydown', onKeyDown);
-    };
-  }, [open]);
+      document.removeEventListener('pointerdown', onPointerDown)
+      document.removeEventListener('keydown', onKeyDown)
+    }
+  }, [open])
 
-  const menuItems = () => Array.from(root.current?.querySelectorAll<HTMLElement>('[role="menuitemradio"]') ?? []);
+  const menuItems = () =>
+    Array.from(root.current?.querySelectorAll<HTMLElement>('[role="menuitemradio"]') ?? [])
 
   useEffect(() => {
-    if (!open || !menu) return;
-    const all = menuItems();
-    (all.find((el) => el.getAttribute('aria-checked') === 'true') ?? all[0])?.focus();
-  }, [open, menu]);
+    if (!open || !menu) return
+    const all = menuItems()
+    ;(all.find((el) => el.getAttribute('aria-checked') === 'true') ?? all[0])?.focus()
+  }, [open, menu])
 
   const onKeyDown = (event: KeyboardEvent) => {
-    if (!menu) return;
+    if (!menu) return
     if (!open) {
       if (event.target === button.current && event.key === 'ArrowDown') {
-        event.preventDefault();
-        setOpen(true);
+        event.preventDefault()
+        setOpen(true)
       }
-      return;
+      return
     }
-    const all = menuItems();
-    const at = all.indexOf(document.activeElement as HTMLElement);
-    const next = { ArrowDown: (at + 1) % all.length, ArrowUp: (at - 1 + all.length) % all.length, Home: 0, End: all.length - 1 }[event.key];
-    if (next === undefined || all.length === 0) return;
-    event.preventDefault();
-    all[next].focus();
-  };
+    const all = menuItems()
+    const at = all.indexOf(document.activeElement as HTMLElement)
+    const next = {
+      ArrowDown: (at + 1) % all.length,
+      ArrowUp: (at - 1 + all.length) % all.length,
+      Home: 0,
+      End: all.length - 1
+    }[event.key]
+    if (next === undefined || all.length === 0) return
+    event.preventDefault()
+    all[next].focus()
+  }
 
   return (
     <div
@@ -79,13 +85,13 @@ export function Dropdown({ label, trigger, items, menu, className }: DropdownPro
       className={`bp-dropdown ${className ?? ''}`}
       onKeyDown={onKeyDown}
       onBlur={(event) => {
-        if (!root.current?.contains(event.relatedTarget as Node | null)) setOpen(false);
+        if (!root.current?.contains(event.relatedTarget as Node | null)) setOpen(false)
       }}
     >
       <button
         ref={button}
-        type="button"
-        className="bp-dropdown__button"
+        type='button'
+        className='bp-dropdown__button'
         aria-label={label}
         aria-haspopup={menu ? 'menu' : undefined}
         aria-expanded={open}
@@ -93,23 +99,34 @@ export function Dropdown({ label, trigger, items, menu, className }: DropdownPro
         onClick={() => setOpen(!open)}
       >
         {trigger}
-        <SvgWrapper icon={IconArrowDown} className="bp-dropdown__chevron" />
+        <SvgWrapper icon={IconArrowDown} className='bp-dropdown__chevron' />
       </button>
       {open && menu ? (
-        <div id={listId} role="menu" aria-label={label} className="bp-dropdown__list bp-dropdown__menu">
+        <div
+          id={listId}
+          role='menu'
+          aria-label={label}
+          className='bp-dropdown__list bp-dropdown__menu'
+        >
           {menu}
         </div>
       ) : null}
       {open && items ? (
-        <ul id={listId} className="bp-dropdown__list">
+        <ul id={listId} className='bp-dropdown__list'>
           {items.map((item) => (
             <li key={item.key}>
               {item.href ? (
-                <Link href={item.href} className="bp-dropdown__item" lang={item.lang} hrefLang={item.lang} onClick={() => setOpen(false)}>
+                <Link
+                  href={item.href}
+                  className='bp-dropdown__item'
+                  lang={item.lang}
+                  hrefLang={item.lang}
+                  onClick={() => setOpen(false)}
+                >
                   {item.text}
                 </Link>
               ) : (
-                <span className="bp-dropdown__item bp-dropdown__item--current" aria-current="true">
+                <span className='bp-dropdown__item bp-dropdown__item--current' aria-current='true'>
                   {item.text}
                 </span>
               )}
@@ -118,5 +135,5 @@ export function Dropdown({ label, trigger, items, menu, className }: DropdownPro
         </ul>
       ) : null}
     </div>
-  );
+  )
 }

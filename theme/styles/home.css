@@ -172,7 +172,11 @@ html.dark .bp-hero__art-image {
   font-weight: 600;
   line-height: 1;
   text-decoration: none;
-  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, transform 160ms var(--bp-ease);
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease,
+    transform 160ms var(--bp-ease);
 }
 
 .bp-btn svg:not(.bp-external-icon) {
@@ -374,6 +378,8 @@ html.dark .bp-hero__art-image {
   .bp-reveal.bp-in {
     opacity: 1;
     transform: none;
-    transition: opacity 400ms var(--bp-ease), transform 400ms var(--bp-ease);
+    transition:
+      opacity 400ms var(--bp-ease),
+      transform 400ms var(--bp-ease);
   }
 }

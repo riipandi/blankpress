@@ -1,14 +1,38 @@
 # Local
 .DS_Store
+.DS_Store?
+Thumbs.db
 *.local
 *.log*
+*.bak
 
-# Dist
-node_modules
-dist/
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+npm-debug.log*
+
+# Build output
 doc_build/
+dist/
+build/
+.output/
+.netlify/
+.cache/
+.temp/
+.tmp/
 
-# IDE
+# IDE & editor
 .vscode/*
 !.vscode/extensions.json
-.idea
+!.vscode/settings.json
+.idea/
+
+# Envars
+.env.*
+!.env.example
+
+# Generated files
+*.tsbuildinfo
+audit.json
+sbom-*

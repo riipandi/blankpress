@@ -4,14 +4,17 @@ description: Referensi perintah untuk skrip paket BlankPress — server pengemba
 
 # Perintah
 
-Skrip di `package.json` membungkus CLI `rspress` dan Rslint. Jalankan dengan Bun:
+Skrip di `package.json` membungkus CLI `rspress`, Rslint, Oxfmt, dan npm-check-updates. Jalankan dengan Bun:
 
 | Skrip | Perintah | Fungsinya |
 | --- | --- | --- |
 | `dev` | `bun run dev` | Menjalankan server pengembangan lokal dengan hot reload |
 | `build` | `bun run build` | Build situs statis ke `doc_build/` |
 | `preview` | `bun run preview` | Menyajikan hasil build produksi secara lokal |
+| `format` | `bun run format` | Format kode dengan Oxfmt |
+| `format:check` | `bun run format:check` | Periksa format tanpa menulis perubahan |
 | `lint` | `bun run lint` | Lint tema dan konfigurasi dengan Rslint |
+| `update-deps` | `bun run update-deps` | Perbarui dependensi secara interaktif lewat npm-check-updates |
 
 ## dev
 
@@ -65,3 +68,23 @@ bun run lint
 ```
 
 Instruksi agent di repositori pada `AGENTS.md` memakai perintah ini sebagai pemeriksaan lint.
+
+## format
+
+Format tema, konfigurasi, dan skrip root dengan Oxfmt:
+
+```bash
+bun run format
+```
+
+Oxfmt membaca pengaturannya dari `.oxfmtrc.json`; `docs/` dan file Markdown tidak disentuh. Jalankan `bun run format:check` untuk memeriksa format tanpa menulis perubahan.
+
+## update-deps
+
+Perbarui dependensi di `package.json` secara interaktif dengan npm-check-updates:
+
+```bash
+bun run update-deps
+```
+
+Pengaturannya ada di `.ncurc.json`, yang memakai Bun sebagai package manager dan memasang dependensi setelah versi dipilih.

@@ -15,8 +15,12 @@
   --bp-accent: var(--bp-orange-500);
   --bp-on-accent: #ffffff;
 
-  --rp-font-family-base: 'Geom Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-  --rp-font-family-mono: 'JetBrains Mono Variable', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+  --rp-font-family-base:
+    'Geom Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue',
+    Arial, sans-serif;
+  --rp-font-family-mono:
+    'JetBrains Mono Variable', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono',
+    monospace;
 
   --rp-radius: 6px;
   --rp-radius-small: 4px;
@@ -455,7 +459,8 @@ html .rp-doc a:not(pre, .rp-not-doc *) > code {
   display: none;
 }
 
-.rp-sidebar-item.rp-sidebar-item--group-item.rp-sidebar-item--active .rp-sidebar-item__left::before {
+.rp-sidebar-item.rp-sidebar-item--group-item.rp-sidebar-item--active
+  .rp-sidebar-item__left::before {
   width: 2px;
   border-radius: 2px;
   left: -8px;

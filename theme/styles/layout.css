@@ -12,7 +12,9 @@ html:root {
   --rp-outline-width: var(--bp-outline);
   --rp-content-padding-x: var(--bp-pad);
   --rp-content-max-width: calc(var(--bp-content) + 2 * var(--bp-pad));
-  --bp-container: calc(var(--bp-sidebar) + var(--bp-content) + 2 * var(--bp-pad) + var(--bp-outline));
+  --bp-container: calc(
+    var(--bp-sidebar) + var(--bp-content) + 2 * var(--bp-pad) + var(--bp-outline)
+  );
   /* Side space of the container. Percentages resolve against the element's own containing block (the
      page width without the scrollbar), so the left and right edges stay symmetric. */
   --bp-gutter: max(20px, calc((100% - var(--bp-container)) / 2));
