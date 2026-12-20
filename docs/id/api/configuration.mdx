@@ -1,0 +1,120 @@
+---
+description: Referensi opsi rspress.config.ts BlankPress — locale, logo, markdown, themeConfig, dan skrip layout.
+---
+
+# Konfigurasi
+
+BlankPress dikonfigurasi dalam satu file di akar proyek: `rspress.config.ts`. File ini memakai `defineConfig` dari `@rspress/core` dan bisa memuat opsi Rspress apa pun plus key tema yang dibaca BlankPress.
+
+```ts title="rspress.config.ts"
+import * as path from 'node:path';
+import { defineConfig } from '@rspress/core';
+
+const description = 'A multilingual documentation starter template for Rspress.';
+const defaultLayout = 'compact' as const;
+
+const themeConfig = {
+  defaultLayout,
+  enableAppearanceAnimation: true,
+  socialLinks: [
+    {
+      icon: 'github',
+      mode: 'link',
+      content: 'https://github.com/riipandi/blankpress',
+    },
+  ],
+  editLink: {
+    docRepoBaseUrl: 'https://github.com/riipandi/blankpress/tree/main/docs',
+  },
+};
+
+export default defineConfig({
+  root: path.join(__dirname, 'docs'),
+  title: 'BlankPress',
+  description,
+  lang: 'en',
+  locales: [
+    { lang: 'en', label: 'English', title: 'BlankPress', description },
+    {
+      lang: 'id',
+      label: 'Bahasa Indonesia',
+      title: 'BlankPress',
+      description: 'Situs dokumentasi BlankPress multibahasa.',
+    },
+  ],
+  route: { localeRedirect: 'never' },
+  icon: '/favicon.svg',
+  logo: {
+    light: '/logo.svg',
+    dark: '/logo-dark.svg',
+    width: 28,
+    height: 28,
+  },
+  logoText: 'BlankPress',
+  head: [
+    ['meta', { name: 'theme-color', content: '#ff5e00' }],
+  ],
+  markdown: {
+    showLineNumbers: true,
+  },
+  themeConfig,
+});
+```
+
+## Opsi situs
+
+| Opsi | Nilai di BlankPress | Fungsinya |
+| --- | --- | --- |
+| `root` | `path.join(__dirname, 'docs')` | Folder yang memuat konten Markdown |
+| `title` | `'BlankPress'` | Judul situs di metadata dan merek footer |
+| `description` | String | Meta description bawaan |
+| `lang` | `'en'` | Bahasa bawaan, disajikan tanpa awalan URL |
+| `locales` | Inggris dan Indonesia | Bahasa yang tampil di pengalih bahasa |
+| `route.localeRedirect` | `'never'` | Menjaga `/` tetap Inggris alih-alih mengalihkan berdasarkan bahasa browser |
+| `icon` | `'/favicon.svg'` | Ikon tab browser |
+| `logo` | Light, dark, width, height | Gambar logo header |
+| `logoText` | `'BlankPress'` | Teks di samping logo header |
+| `head` | meta `theme-color` | Warna chrome browser, sesuai merek oranye |
+| `markdown.showLineNumbers` | `true` | Menampilkan nomor baris di semua blok kode |
+
+Pasang `lineNumbers=false` pada code fence untuk menyembunyikan nomor di blok itu saja. Lihat [Blok kode](/guide/use-mdx/code-blocks/index).
+
+## Opsi tema
+
+`themeConfig` memuat pengaturan tema Rspress standar dan dua tambahan BlankPress:
+
+| Key | Tipe | Fungsinya |
+| --- | --- | --- |
+| `defaultLayout` | `'compact' \| 'wide'` | Tata letak yang dibuka halaman dokumentasi; pilihan tersimpan pembaca menang. Lihat [Tema & tata letak](/guide/theme/display) |
+| `enableAppearanceAnimation` | `boolean` | Cross-fade perubahan tema dengan View Transition |
+| `socialLinks` | `SocialLink[]` | Entri GitHub menggerakkan ikon header dan tautan footer |
+| `editLink.docRepoBaseUrl` | `string` | URL dasar untuk tautan **Edit halaman ini** di tiap halaman |
+
+`defaultLayout` bukan opsi Rspress. Menyimpannya di `const` terpisah membuat TypeScript menerima key tambahan; tema membacanya melalui `site.themeConfig` di `theme/DisplaySettings.tsx`.
+
+## Skrip layout sebelum paint
+
+`builderConfig.html.tags` menambahkan skrip kecil ke head dokumen:
+
+```ts
+builderConfig: {
+  html: {
+    tags: [
+      {
+        tag: 'script',
+        head: true,
+        append: false,
+        children: `try{var l=localStorage.getItem('blankpress-layout');document.documentElement.dataset.layout=l==='wide'||l==='compact'?l:'${defaultLayout}'}catch(e){document.documentElement.dataset.layout='${defaultLayout}'}`,
+      },
+    ],
+  },
+},
+```
+
+Skrip berjalan sebelum paint pertama untuk memasang `data-layout` pada `<html>`, memakai pilihan tersimpan atau `defaultLayout`. Biarkan tetap ada meski Anda mengganti nilai bawaan — skrip menyisipkan variabel yang sama, jadi hanya satu nilai yang perlu diubah.
+
+## Terkait
+
+- [Perintah](/api/commands) — skrip dan flag CLI.
+- [Dokumentasi dua bahasa](/guide/theme/bilingual) — locale, folder konten, dan `i18n.json`.
+- [Navigasi & footer](/guide/theme/navigation) — `_nav.json`, `_meta.json`, dan tautan footer.

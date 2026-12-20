@@ -1,0 +1,199 @@
+{
+  "languagesText": {
+    "id": "Bahasa"
+  },
+  "themeText": {
+    "id": "Tema"
+  },
+  "versionsText": {
+    "id": "Versi"
+  },
+  "menuTitle": {
+    "id": "Menu"
+  },
+  "outlineTitle": {
+    "id": "DI HALAMAN INI"
+  },
+  "scrollToTopText": {
+    "id": "Kembali ke atas"
+  },
+  "lastUpdatedText": {
+    "id": "Terakhir diperbarui"
+  },
+  "lastUpdatedAuthorText": {
+    "id": "oleh"
+  },
+  "prevPageText": {
+    "id": "Halaman sebelumnya"
+  },
+  "nextPageText": {
+    "id": "Halaman berikutnya"
+  },
+  "sourceCodeText": {
+    "id": "Kode sumber"
+  },
+  "searchPlaceholderText": {
+    "id": "Cari"
+  },
+  "searchPanelCancelText": {
+    "id": "Batal"
+  },
+  "searchNoResultsText": {
+    "id": "Tidak ada hasil yang cocok"
+  },
+  "searchSuggestedQueryText": {
+    "id": "Coba kata kunci lain"
+  },
+  "overview.filterNameText": {
+    "id": "Filter"
+  },
+  "overview.filterPlaceholderText": {
+    "id": "Cari API"
+  },
+  "overview.filterNoResultText": {
+    "id": "API yang cocok tidak ditemukan"
+  },
+  "openInText": {
+    "id": "Buka di {{name}}"
+  },
+  "copyMarkdownText": {
+    "id": "Salin Markdown"
+  },
+  "copyMarkdownLinkText": {
+    "id": "Salin tautan Markdown"
+  },
+  "viewMarkdownText": {
+    "id": "Lihat sebagai Markdown"
+  },
+  "editLinkText": {
+    "id": "Edit halaman ini"
+  },
+  "codeButtonGroupCopyButtonText": {
+    "id": "Salin kode"
+  },
+  "codeButtonGroupWrapButtonText": {
+    "id": "Bungkus baris kode"
+  },
+  "notFoundText": {
+    "id": "HALAMAN TIDAK DITEMUKAN"
+  },
+  "takeMeHomeText": {
+    "id": "Kembali ke beranda"
+  },
+  "errorTitleText": {
+    "id": "Terjadi kesalahan"
+  },
+  "errorDescriptionText": {
+    "id": "Halaman ini tidak bisa dimuat. Coba muat ulang atau kembali ke beranda."
+  },
+  "reloadPageText": {
+    "id": "Muat ulang halaman"
+  },
+  "errorDetailsText": {
+    "id": "Detail kesalahan"
+  },
+  "promptCopyText": {
+    "id": "Salin prompt"
+  },
+  "promptCopiedText": {
+    "id": "Tersalin"
+  },
+  "promptExpandText": {
+    "id": "Buka"
+  },
+  "promptCollapseText": {
+    "id": "Tutup"
+  },
+  "footerHome": {
+    "en": "BlankPress home",
+    "id": "Beranda BlankPress"
+  },
+  "footerTagline": {
+    "en": "A multilingual documentation starter template for Rspress.",
+    "id": "Templat awal dokumentasi multibahasa untuk Rspress."
+  },
+  "footerNav": {
+    "en": "Footer",
+    "id": "Footer"
+  },
+  "footerGithub": {
+    "en": "GitHub",
+    "id": "GitHub"
+  },
+  "navPrimary": {
+    "en": "Main",
+    "id": "Utama"
+  },
+  "navLanguage": {
+    "en": "Language",
+    "id": "Bahasa"
+  },
+  "navVersion": {
+    "en": "Documentation version",
+    "id": "Versi dokumentasi"
+  },
+  "navGithub": {
+    "en": "BlankPress on GitHub",
+    "id": "BlankPress di GitHub"
+  },
+  "externalLinkText": {
+    "en": "Opens in a new tab",
+    "id": "Membuka di tab baru"
+  },
+  "displaySettings": {
+    "en": "Display settings",
+    "id": "Pengaturan tampilan"
+  },
+  "displayTheme": {
+    "en": "Theme",
+    "id": "Tema"
+  },
+  "themeLight": {
+    "en": "Light",
+    "id": "Terang"
+  },
+  "themeDark": {
+    "en": "Dark",
+    "id": "Gelap"
+  },
+  "themeSystem": {
+    "en": "System",
+    "id": "Sistem"
+  },
+  "displayLayout": {
+    "en": "Layout",
+    "id": "Tata letak"
+  },
+  "layoutNarrow": {
+    "en": "Narrow",
+    "id": "Sempit"
+  },
+  "layoutWide": {
+    "en": "Wide",
+    "id": "Lebar"
+  },
+  "menuOpen": {
+    "en": "Open menu",
+    "id": "Buka menu"
+  },
+  "menuClose": {
+    "en": "Close menu",
+    "id": "Tutup menu"
+  },
+  "menuNavigate": {
+    "en": "Navigate",
+    "id": "Navigasi"
+  },
+  "menuLinks": {
+    "en": "Links",
+    "id": "Tautan"
+  },
+  "homeFeatures": {
+    "en": "Features",
+    "id": "Fitur"
+  },
+  "homeLearnMore": {
+    "en": "Learn more",
+    "id": "Pelajari lebih lanjut"
+  }
+}

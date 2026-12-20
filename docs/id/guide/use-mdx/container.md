@@ -1,5 +1,5 @@
 ---
-description: Buat kontainer kustom Rspress untuk tip, info, peringatan, bahaya, detail, dan judul kustom.
+description: Buat kontainer kustom BlankPress untuk tip, info, peringatan, bahaya, detail, dan judul kustom.
 ---
 
 # Kontainer

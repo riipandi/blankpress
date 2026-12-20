@@ -1,5 +1,5 @@
 ---
-description: Add file titles to Rspress code blocks using Markdown code fence metadata.
+description: Add file titles to BlankPress code blocks using Markdown code fence metadata.
 ---
 
 # Title

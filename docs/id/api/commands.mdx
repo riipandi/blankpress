@@ -1,11 +1,67 @@
 ---
-description: Referensi perintah untuk skrip pengembangan, build produksi, dan pratinjau lokal Rspress.
+description: Referensi perintah untuk skrip paket BlankPress — server pengembangan, build produksi, pratinjau lokal, dan lint.
 ---
 
 # Perintah
 
+Skrip di `package.json` membungkus CLI `rspress` dan Rslint. Jalankan dengan Bun:
+
+| Skrip | Perintah | Fungsinya |
+| --- | --- | --- |
+| `dev` | `bun run dev` | Menjalankan server pengembangan lokal dengan hot reload |
+| `build` | `bun run build` | Build situs statis ke `doc_build/` |
+| `preview` | `bun run preview` | Menyajikan hasil build produksi secara lokal |
+| `lint` | `bun run lint` | Lint tema dan konfigurasi dengan Rslint |
+
 ## dev
+
+Jalankan server pengembangan:
+
+```bash
+bun run dev
+```
+
+Teruskan flag CLI setelah `--`:
+
+```bash
+bun run dev -- --port 8080 --host 0.0.0.0
+```
+
+| Flag | Efeknya |
+| --- | --- |
+| `--port <number>` | Memakai port berbeda |
+| `--host <host>` | Mengikat ke host tertentu, misalnya `0.0.0.0` untuk perangkat lain di jaringan |
 
 ## build
 
+Build situs produksi:
+
+```bash
+bun run build
+```
+
+Hasilnya masuk ke `doc_build/` secara bawaan: HTML statis, aset CSS dan JS ber-hash, file `docs/public` yang disalin, `sitemap.xml`, plus file LLM — `llms.txt`, `llms-full.txt`, dan satu file `.md` untuk setiap halaman. Lihat [Bekerja dengan LLM](/guide/working-with-llms).
+
 ## preview
+
+Sajikan `doc_build/` secara lokal setelah build:
+
+```bash
+bun run preview
+```
+
+Pilih port lain bila port bawaan sudah dipakai:
+
+```bash
+bun run preview -- --port 4173
+```
+
+## lint
+
+Jalankan Rslint atas tema dan konfigurasi:
+
+```bash
+bun run lint
+```
+
+Instruksi agent di repositori pada `AGENTS.md` memakai perintah ini sebagai pemeriksaan lint.

@@ -1,0 +1,27 @@
+[
+  {
+    "type": "file",
+    "name": "overview",
+    "label": "Ikhtisar tema"
+  },
+  {
+    "type": "file",
+    "name": "navigation",
+    "label": "Navigasi & footer"
+  },
+  {
+    "type": "file",
+    "name": "branding",
+    "label": "Merek & gaya"
+  },
+  {
+    "type": "file",
+    "name": "display",
+    "label": "Tema & tata letak"
+  },
+  {
+    "type": "file",
+    "name": "bilingual",
+    "label": "Dokumentasi dua bahasa"
+  }
+]

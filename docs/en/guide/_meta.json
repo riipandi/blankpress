@@ -5,8 +5,27 @@
     "label": "Getting Started"
   },
   {
+    "type": "divider"
+  },
+  {
     "type": "dir-section-header",
     "name": "use-mdx",
-    "label": "Markdown & MDX"
-  }
+    "label": "Writing docs"
+  },
+  {
+    "type": "divider"
+  },
+  {
+    "type": "dir-section-header",
+    "name": "theme",
+    "label": "Theme & Customization"
+  },
+  {
+    "type": "divider"
+  },
+  {
+    "type": "section-header",
+    "label": "AI & Tooling"
+  },
+  "working-with-llms"
 ]

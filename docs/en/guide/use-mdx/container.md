@@ -1,5 +1,5 @@
 ---
-description: Create Rspress custom containers for tips, info, warnings, dangers, details, and custom titles.
+description: Create BlankPress custom containers for tips, info, warnings, dangers, details, and custom titles.
 ---
 
 # Container

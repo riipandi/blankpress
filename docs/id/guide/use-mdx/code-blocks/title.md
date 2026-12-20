@@ -1,5 +1,5 @@
 ---
-description: Tambahkan judul file ke blok kode Rspress menggunakan metadata pagar kode Markdown.
+description: Tambahkan judul file ke blok kode BlankPress menggunakan metadata pagar kode Markdown.
 ---
 
 # Judul

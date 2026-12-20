@@ -1,0 +1,120 @@
+---
+description: Reference for the BlankPress rspress.config.ts options — locales, logo, markdown, themeConfig, and the layout script.
+---
+
+# Configuration
+
+BlankPress is configured in one file at the project root: `rspress.config.ts`. It uses `defineConfig` from `@rspress/core` and can hold any Rspress option plus the theme keys BlankPress reads.
+
+```ts title="rspress.config.ts"
+import * as path from 'node:path';
+import { defineConfig } from '@rspress/core';
+
+const description = 'A multilingual documentation starter template for Rspress.';
+const defaultLayout = 'compact' as const;
+
+const themeConfig = {
+  defaultLayout,
+  enableAppearanceAnimation: true,
+  socialLinks: [
+    {
+      icon: 'github',
+      mode: 'link',
+      content: 'https://github.com/riipandi/blankpress',
+    },
+  ],
+  editLink: {
+    docRepoBaseUrl: 'https://github.com/riipandi/blankpress/tree/main/docs',
+  },
+};
+
+export default defineConfig({
+  root: path.join(__dirname, 'docs'),
+  title: 'BlankPress',
+  description,
+  lang: 'en',
+  locales: [
+    { lang: 'en', label: 'English', title: 'BlankPress', description },
+    {
+      lang: 'id',
+      label: 'Bahasa Indonesia',
+      title: 'BlankPress',
+      description: 'Situs dokumentasi BlankPress multibahasa.',
+    },
+  ],
+  route: { localeRedirect: 'never' },
+  icon: '/favicon.svg',
+  logo: {
+    light: '/logo.svg',
+    dark: '/logo-dark.svg',
+    width: 28,
+    height: 28,
+  },
+  logoText: 'BlankPress',
+  head: [
+    ['meta', { name: 'theme-color', content: '#ff5e00' }],
+  ],
+  markdown: {
+    showLineNumbers: true,
+  },
+  themeConfig,
+});
+```
+
+## Site options
+
+| Option | Value in BlankPress | Purpose |
+| --- | --- | --- |
+| `root` | `path.join(__dirname, 'docs')` | Folder that holds the Markdown content |
+| `title` | `'BlankPress'` | Site title in metadata and the footer brand |
+| `description` | String | Default meta description |
+| `lang` | `'en'` | Default language, served without a URL prefix |
+| `locales` | English and Indonesian | Languages shown in the language switcher |
+| `route.localeRedirect` | `'never'` | Keep `/` as English instead of redirecting by browser language |
+| `icon` | `'/favicon.svg'` | Browser tab icon |
+| `logo` | Light, dark, width, height | Header logo images |
+| `logoText` | `'BlankPress'` | Text beside the header logo |
+| `head` | `theme-color` meta | Browser chrome color, matching the orange brand |
+| `markdown.showLineNumbers` | `true` | Show line numbers on every code block |
+
+Set `lineNumbers=false` on a code fence to hide numbers for that block. See [Code blocks](/guide/use-mdx/code-blocks/index).
+
+## Theme options
+
+`themeConfig` holds the standard Rspress theme settings and two BlankPress additions:
+
+| Key | Type | Purpose |
+| --- | --- | --- |
+| `defaultLayout` | `'compact' \| 'wide'` | Layout docs pages open in; a reader's stored choice wins. See [Theme & layout](/guide/theme/display) |
+| `enableAppearanceAnimation` | `boolean` | Cross-fade the theme change with a View Transition |
+| `socialLinks` | `SocialLink[]` | The GitHub entry drives the header icon and footer link |
+| `editLink.docRepoBaseUrl` | `string` | Base URL for each page's **Edit this page** link |
+
+`defaultLayout` is not an Rspress option. Keeping `themeConfig` in a separate `const` lets TypeScript accept the extra key; the theme reads it through `site.themeConfig` in `theme/DisplaySettings.tsx`.
+
+## Pre-paint layout script
+
+`builderConfig.html.tags` adds a small script to the document head:
+
+```ts
+builderConfig: {
+  html: {
+    tags: [
+      {
+        tag: 'script',
+        head: true,
+        append: false,
+        children: `try{var l=localStorage.getItem('blankpress-layout');document.documentElement.dataset.layout=l==='wide'||l==='compact'?l:'${defaultLayout}'}catch(e){document.documentElement.dataset.layout='${defaultLayout}'}`,
+      },
+    ],
+  },
+},
+```
+
+It runs before first paint to set `data-layout` on `<html>`, using the stored choice or `defaultLayout`. Keep it in place even if you change the default — it interpolates the same variable, so there is only one value to edit.
+
+## Related
+
+- [Commands](/api/commands) — scripts and CLI flags.
+- [Bilingual docs](/guide/theme/bilingual) — locales, content folders, and `i18n.json`.
+- [Navigation & footer](/guide/theme/navigation) — `_nav.json`, `_meta.json`, and footer links.

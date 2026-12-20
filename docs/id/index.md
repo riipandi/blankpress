@@ -1,44 +1,44 @@
 ---
-description: Halaman beranda templat awal Rspress dengan tautan panduan, MDX, pencarian, AI, SSG, dan kustomisasi tema.
+description: BlankPress adalah templat awal untuk situs dokumentasi Rspress, dengan tema kustom, dokumentasi dua bahasa, pencarian, dan Markdown siap LLM.
 pageType: home
 
 hero:
-  name: Situs Saya
-  text: Situs web yang keren!
-  tagline: Ini adalah tagline
+  name: BlankPress
+  text: Templat awal untuk dokumentasi Rspress
+  tagline: 'Starter dokumentasi minimal di atas Rspress v2 (Rsbuild + React): dokumentasi dua bahasa, tema kustom, dan output Markdown untuk LLM.'
   actions:
     - theme: brand
       text: Mulai Cepat
-      link: /id/guide/start/introduction
+      link: /guide/start/introduction
     - theme: alt
       text: GitHub
-      link: https://github.com/web-infra-dev/rspress
+      link: https://github.com/riipandi/blankpress
   image:
     src: /rspress-icon.png
-    alt: Logo
+    alt: Maskot BlankPress
 features:
-  - title: Kecepatan build yang sangat cepat
-    details: Modul kompilasi inti berbasis toolchain front-end Rust, memberikan pengalaman pengembangan yang lebih maksimal.
-    icon: 🏃🏻‍♀️
-    link: /id/guide/start/introduction
-  - title: Dukungan penulisan konten MDX
-    details: MDX adalah cara yang ampuh untuk menulis konten, memungkinkan Anda menggunakan komponen React di Markdown.
-    icon: 📦
-    link: /id/guide/use-mdx/components
-  - title: Pencarian teks lengkap bawaan
-    details: Secara otomatis menghasilkan indeks pencarian teks lengkap saat build, menyediakan kemampuan pencarian teks lengkap siap pakai.
+  - title: Dibangun untuk Rspress v2
+    details: Build cepat dari toolchain Rsbuild, MDX, dan pencarian teks lengkap bawaan — dibungkus templat yang Anda miliki sendiri.
+    icon: ⚡️
+    link: /guide/start/introduction
+  - title: Tema kustom
+    details: Header, beranda, footer, dan pengaturan tampilan adalah komponen React biasa di theme/ dengan token CSS di satu folder.
     icon: 🎨
-    link: https://rspress.rs/guide/advanced/custom-search
-  - title: Ramah AI
-    details: Hasilkan file llms.txt dan Markdown yang sesuai dengan spesifikasi llms.txt melalui SSG-MD, sehingga model bahasa besar lebih mudah memahami dan menggunakan dokumentasi Anda.
+    link: /guide/theme/overview
+  - title: Dokumentasi dua bahasa
+    details: Inggris di / dan Indonesia di /id/, dengan pengalih bahasa, navigasi terjemahan, dan teks UI di i18n.json.
+    icon: 🌐
+    link: /guide/theme/bilingual
+  - title: Pengaturan tampilan
+    details: Tema terang, gelap, atau sistem serta tata letak sempit atau lebar untuk halaman dokumentasi, diingat di browser.
+    icon: 🖥️
+    link: /guide/theme/display
+  - title: Siap LLM
+    details: llms.txt, llms-full.txt, dan salinan Markdown setiap halaman agar coding agent bisa membaca dan menulis dokumentasi Anda.
     icon: 🤖
-    link: https://rspress.rs/guide/basic/ssg-md
-  - title: Pembuatan situs statis
-    details: Di lingkungan produksi, secara otomatis dibangun menjadi file HTML statis, yang dapat dengan mudah diterapkan di mana saja.
-    icon: 🌈
-    link: https://rspress.rs/guide/basic/ssg
-  - title: Menyediakan berbagai kemampuan kustomisasi
-    details: Melalui mekanisme ekstensi, Anda dapat dengan mudah memperluas UI tema dan proses build.
-    icon: 🔥
-    link: https://rspress.rs/guide/basic/custom-theme
+    link: /guide/working-with-llms
+  - title: Satu file konfigurasi
+    details: Metadata situs, locale, logo, nomor baris kode, dan opsi tema ada di rspress.config.ts.
+    icon: ⚙️
+    link: /api/configuration
 ---

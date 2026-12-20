@@ -1,11 +1,67 @@
 ---
-description: Command reference for Rspress development, production build, and local preview scripts.
+description: Command reference for the BlankPress package scripts — dev server, production build, local preview, and lint.
 ---
 
 # Commands
 
+The scripts in `package.json` wrap the `rspress` CLI and Rslint. Run them with Bun:
+
+| Script | Command | What it does |
+| --- | --- | --- |
+| `dev` | `bun run dev` | Start the local dev server with hot reload |
+| `build` | `bun run build` | Build the static site into `doc_build/` |
+| `preview` | `bun run preview` | Serve the production build locally |
+| `lint` | `bun run lint` | Lint the theme and configuration with Rslint |
+
 ## dev
+
+Start the development server:
+
+```bash
+bun run dev
+```
+
+Pass CLI flags after `--`:
+
+```bash
+bun run dev -- --port 8080 --host 0.0.0.0
+```
+
+| Flag | Effect |
+| --- | --- |
+| `--port <number>` | Use a different port |
+| `--host <host>` | Bind to a specific host, such as `0.0.0.0` for another device on the network |
 
 ## build
 
+Build the production site:
+
+```bash
+bun run build
+```
+
+The output goes to `doc_build/` by default: static HTML, hashed CSS and JS assets, copied `docs/public` files, `sitemap.xml`, plus the LLM files — `llms.txt`, `llms-full.txt`, and a `.md` file for every page. See [Working with LLMs](/guide/working-with-llms).
+
 ## preview
+
+Serve `doc_build/` locally after a build:
+
+```bash
+bun run preview
+```
+
+Choose another port when the default is taken:
+
+```bash
+bun run preview -- --port 4173
+```
+
+## lint
+
+Run Rslint over the theme and configuration:
+
+```bash
+bun run lint
+```
+
+The repository's agent instructions in `AGENTS.md` use this command as the lint check.

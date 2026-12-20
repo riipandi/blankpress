@@ -1,44 +1,44 @@
 ---
-description: Rspress starter homepage with guide, MDX, search, AI, SSG, and theme customization links.
+description: BlankPress is a starter template for Rspress documentation sites, with a custom theme, bilingual docs, search, and LLM-ready Markdown.
 pageType: home
 
 hero:
-  name: My Site
-  text: A cool website!
-  tagline: This is the tagline
+  name: BlankPress
+  text: A starter template for Rspress
+  tagline: 'A minimal documentation starter built on Rspress v2 (Rsbuild + React): bilingual docs, a custom theme, and Markdown output for LLMs.'
   actions:
     - theme: brand
       text: Quick Start
       link: /guide/start/introduction
     - theme: alt
       text: GitHub
-      link: https://github.com/web-infra-dev/rspress
+      link: https://github.com/riipandi/blankpress
   image:
     src: /rspress-icon.png
-    alt: Logo
+    alt: BlankPress mascot
 features:
-  - title: Blazing fast build speed
-    details: The core compilation module is based on the Rust front-end toolchain, providing a more ultimate development experience.
-    icon: 🏃🏻‍♀️
+  - title: Built for Rspress v2
+    details: Fast builds from the Rsbuild toolchain, MDX, and built-in full-text search — wrapped in a template you own.
+    icon: ⚡️
     link: /guide/start/introduction
-  - title: Support for MDX content writing
-    details: MDX is a powerful way to write content, allowing you to use React components in Markdown.
-    icon: 📦
-    link: /guide/use-mdx/components
-  - title: Built-in full-text search
-    details: Automatically generates a full-text search index for you during construction, providing out-of-the-box full-text search capabilities.
+  - title: A custom theme
+    details: Header, home page, footer, and display settings are plain React components in theme/ with CSS tokens in one folder.
     icon: 🎨
-    link: https://rspress.rs/guide/advanced/custom-search
-  - title: AI-friendly
-    details: Generate llms.txt and Markdown files compliant with the llms.txt specification through SSG-MD, making it easier for large language models to understand and use your documentation.
+    link: /guide/theme/overview
+  - title: Bilingual docs
+    details: English at / and Indonesian at /id/, with a language switcher, translated navigation, and UI strings in i18n.json.
+    icon: 🌐
+    link: /guide/theme/bilingual
+  - title: Display settings
+    details: Light, dark, or system theme and narrow or wide layout for docs pages, remembered in the browser.
+    icon: 🖥️
+    link: /guide/theme/display
+  - title: LLM-ready
+    details: llms.txt, llms-full.txt, and a Markdown copy of every page so coding agents can read and write your docs.
     icon: 🤖
-    link: https://rspress.rs/guide/basic/ssg-md
-  - title: Static site generation
-    details: In production, it automatically builds into static HTML files, which can be easily deployed anywhere.
-    icon: 🌈
-    link: https://rspress.rs/guide/basic/ssg
-  - title: Providing multiple custom capabilities
-    details: Through its extension mechanism, you can easily extend theme UI and build process.
-    icon: 🔥
-    link: https://rspress.rs/guide/basic/custom-theme
+    link: /guide/working-with-llms
+  - title: One config file
+    details: Site metadata, locales, logo, code line numbers, and theme options live in rspress.config.ts.
+    icon: ⚙️
+    link: /api/configuration
 ---

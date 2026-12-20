@@ -1,12 +1,14 @@
 ---
-description: Konfigurasikan blok kode Rspress dengan penyorotan sintaks Shiki dan penanganan bahasa otomatis.
+description: Konfigurasikan blok kode BlankPress dengan penyorotan sintaks Shiki dan penanganan bahasa otomatis.
 ---
 
 # Blok kode
 
-Rspress menggunakan [Shiki](https://shiki.style) untuk penyorotan sintaks saat kompilasi, yang berarti performa runtime lebih baik.
+BlankPress menggunakan [Shiki](https://shiki.style) untuk penyorotan sintaks saat kompilasi, yang berarti performa runtime lebih baik.
 
 Saat menggunakan blok kode dalam berbagai bahasa, bahasa yang sesuai dideteksi secara otomatis saat kompilasi, dan ukuran bundel runtime tidak bertambah. Untuk bahasa pemrograman yang didukung, lihat [daftar bahasa yang didukung Shiki](https://shiki.style/languages).
+
+Setiap blok kode menampilkan nomor baris secara bawaan, diatur lewat `markdown.showLineNumbers: true` di `rspress.config.ts`. Tambahkan `lineNumbers=false` pada fence untuk menyembunyikannya di blok itu, dan pakai [atribut meta](/guide/use-mdx/code-blocks/meta) lain untuk judul dan pembungkusan baris.
 
 ```js
 console.log('Hello World');

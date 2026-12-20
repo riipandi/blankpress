@@ -1,0 +1,27 @@
+[
+  {
+    "type": "file",
+    "name": "overview",
+    "label": "Theme overview"
+  },
+  {
+    "type": "file",
+    "name": "navigation",
+    "label": "Navigation & footer"
+  },
+  {
+    "type": "file",
+    "name": "branding",
+    "label": "Branding & styles"
+  },
+  {
+    "type": "file",
+    "name": "display",
+    "label": "Theme & layout"
+  },
+  {
+    "type": "file",
+    "name": "bilingual",
+    "label": "Bilingual docs"
+  }
+]

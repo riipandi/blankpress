@@ -5,8 +5,27 @@
     "label": "Memulai"
   },
   {
+    "type": "divider"
+  },
+  {
     "type": "dir-section-header",
     "name": "use-mdx",
-    "label": "Markdown & MDX"
-  }
+    "label": "Menulis dokumentasi"
+  },
+  {
+    "type": "divider"
+  },
+  {
+    "type": "dir-section-header",
+    "name": "theme",
+    "label": "Tema & Kustomisasi"
+  },
+  {
+    "type": "divider"
+  },
+  {
+    "type": "section-header",
+    "label": "AI & Perangkat"
+  },
+  "working-with-llms"
 ]

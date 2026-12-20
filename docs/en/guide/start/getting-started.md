@@ -1,55 +1,74 @@
 ---
-description: Set up an Rspress project, run local development, build production output, and choose next docs topics.
+description: Install BlankPress with Bun, run the dev server, build static output, and find where each file lives.
 ---
 
 # Getting started
 
-## Project structure
+BlankPress is a project you edit directly; there is no generator command to run after you copy it.
 
-After creating a project with `create-rspress`, you will get the following project structure:
+## Requirements
 
-- `docs/` — The documentation source directory, configured via `root` in `rspress.config.ts`.
-- `docs/_nav.json` — The navigation bar configuration.
-- `docs/guide/_meta.json` — The sidebar configuration for the guide section.
-- `docs/public/` — Static assets directory.
-- `theme/` — Optional custom theme directory, generated when you choose the custom theme scaffold.
-- `rspress.config.ts` — The Rspress configuration file.
+- [Bun](https://bun.sh/) — the scripts in `package.json` use it. Run commands with `bun run` as shown below.
 
-## Development
-
-Start the local development server:
+## Install and run
 
 ```bash
-npm run dev
+bun install
+bun run dev
+```
+
+The dev server starts locally with hot reload. To pick a port or bind a host:
+
+```bash
+bun run dev -- --port 8080 --host 0.0.0.0
 ```
 
 :::tip
 
-You can specify the port number or host with `--port` or `--host`, such as `rspress dev --port 8080 --host 0.0.0.0`.
+The flags go to the `rspress` CLI. You can also call the CLI directly with `bunx rspress dev --port 8080 --host 0.0.0.0`.
 
 :::
 
-## Production build
+## Scripts
 
-Build the site for production:
+| Script | What it does |
+| --- | --- |
+| `bun run dev` | Start the local dev server |
+| `bun run build` | Build the static site into `doc_build/` |
+| `bun run preview` | Serve the production build locally |
+| `bun run lint` | Lint the theme and configuration with Rslint |
 
-```bash
-npm run build
+See [Commands](/api/commands) for flags and details.
+
+## Project structure
+
+```text
+docs/
+  en/                    English pages (served at /)
+    _nav.json            Header links
+    index.md             Home page
+    guide/
+      _meta.json         Sidebar sections, labels, and order
+      working-with-llms.md
+    api/                 API reference pages
+  id/                    Indonesian pages (served at /id/)
+  public/                Static assets: logo.svg, logo-dark.svg, favicon.svg, rspress-icon.png
+i18n.json                Indonesian UI strings
+rspress.config.ts        Site and theme configuration
+theme/
+  index.tsx              Theme entry: imports styles, exports Layout and Nav
+  styles/                index.css, layout.css, home.css, motion.css
 ```
 
-By default, Rspress will output to `doc_build` directory.
+A page's URL follows its file path inside its language folder: `docs/en/guide/start/introduction.md` is `/guide/start/introduction`, and `docs/id/guide/start/introduction.md` is `/id/guide/start/introduction`.
 
-## Preview
+## Make it yours
 
-Preview the production build locally:
+1. **Change site details** in `rspress.config.ts`: `title`, `description`, `logo`, `themeConfig`, and so on. See [Configuration](/api/configuration).
+2. **Edit or add pages** under `docs/en` and `docs/id`, then place them in the sidebar through `_meta.json`. See [MDX & React components](/guide/use-mdx/components) and [Navigation & footer](/guide/theme/navigation).
+3. **Adjust the look** through tokens, assets, and theme components. See [Branding & styles](/guide/theme/branding) and [Theme overview](/guide/theme/overview).
+4. **Update the Indonesian labels** in `i18n.json`. See [Bilingual docs](/guide/theme/bilingual).
 
-```bash
-npm run preview
-```
+## Deploy
 
-## Next steps
-
-- Learn how to use [MDX & React Components](/guide/use-mdx/components) in your docs.
-- Learn about [Code Blocks](/guide/use-mdx/code-blocks/) syntax highlighting and line highlighting.
-- Learn about [Custom Containers](/guide/use-mdx/container) for tips, warnings, and more.
-- Explore the full [Rspress documentation](https://rspress.rs/) for advanced features.
+`bun run build` writes static HTML, CSS, JS, and Markdown files to `doc_build/`. Upload that folder to any static host.

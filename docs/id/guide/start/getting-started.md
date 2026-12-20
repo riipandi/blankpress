@@ -1,55 +1,74 @@
 ---
-description: Pelajari struktur proyek Rspress, pengembangan lokal, build produksi, pratinjau lokal, dan topik dokumentasi berikutnya.
+description: Instal BlankPress dengan Bun, jalankan server pengembangan, build output statis, dan temukan lokasi setiap file.
 ---
 
 # Memulai
 
-## Struktur proyek
+BlankPress adalah proyek yang Anda edit langsung; tidak ada perintah generator yang perlu dijalankan setelah menyalinnya.
 
-Setelah membuat proyek dengan `create-rspress`, Anda akan mendapatkan struktur proyek berikut:
+## Kebutuhan
 
-- `docs/` — Direktori sumber dokumentasi, dikonfigurasi melalui `root` di `rspress.config.ts`.
-- `docs/_nav.json` — Konfigurasi bilah navigasi.
-- `docs/guide/_meta.json` — Konfigurasi sidebar untuk bagian panduan.
-- `docs/public/` — Direktori aset statis.
-- `theme/` — Direktori tema kustom opsional, dibuat saat Anda memilih templat tema kustom.
-- `rspress.config.ts` — File konfigurasi Rspress.
+- [Bun](https://bun.sh/) — skrip di `package.json` memakainya. Jalankan perintah dengan `bun run` seperti di bawah.
 
-## Pengembangan lokal
-
-Mulai server pengembangan lokal:
+## Instal dan jalankan
 
 ```bash
-npm run dev
+bun install
+bun run dev
+```
+
+Server pengembangan berjalan secara lokal dengan hot reload. Untuk memilih port atau host:
+
+```bash
+bun run dev -- --port 8080 --host 0.0.0.0
 ```
 
 :::tip
 
-Anda dapat menentukan nomor port atau host dengan `--port` atau `--host`, misalnya `rspress dev --port 8080 --host 0.0.0.0`.
+Flag diteruskan ke CLI `rspress`. Anda juga bisa memanggil CLI langsung dengan `bunx rspress dev --port 8080 --host 0.0.0.0`.
 
 :::
 
-## Build produksi
+## Skrip
 
-Build situs untuk produksi:
+| Skrip | Fungsinya |
+| --- | --- |
+| `bun run dev` | Menjalankan server pengembangan lokal |
+| `bun run build` | Build situs statis ke `doc_build/` |
+| `bun run preview` | Menyajikan hasil build produksi secara lokal |
+| `bun run lint` | Lint tema dan konfigurasi dengan Rslint |
 
-```bash
-npm run build
+Lihat [Perintah](/api/commands) untuk flag dan detailnya.
+
+## Struktur proyek
+
+```text
+docs/
+  en/                    Halaman Inggris (disajikan di /)
+    _nav.json            Tautan header
+    index.md             Halaman beranda
+    guide/
+      _meta.json         Bagian, label, dan urutan sidebar
+      working-with-llms.md
+    api/                 Halaman referensi API
+  id/                    Halaman Indonesia (disajikan di /id/)
+  public/                Aset statis: logo.svg, logo-dark.svg, favicon.svg, rspress-icon.png
+i18n.json                Teks UI bahasa Indonesia
+rspress.config.ts        Konfigurasi situs dan tema
+theme/
+  index.tsx              Entri tema: impor gaya, ekspor Layout dan Nav
+  styles/                index.css, layout.css, home.css, motion.css
 ```
 
-Secara default, Rspress akan menghasilkan output ke direktori `doc_build`.
+URL halaman mengikuti jalur file di dalam folder bahasanya: `docs/en/guide/start/introduction.md` menjadi `/guide/start/introduction`, dan `docs/id/guide/start/introduction.md` menjadi `/id/guide/start/introduction`.
 
-## Pratinjau
+## Jadikan milik Anda
 
-Pratinjau hasil build produksi secara lokal:
+1. **Ubah detail situs** di `rspress.config.ts`: `title`, `description`, `logo`, `themeConfig`, dan lainnya. Lihat [Konfigurasi](/api/configuration).
+2. **Edit atau tambah halaman** di `docs/en` dan `docs/id`, lalu masukkan ke sidebar lewat `_meta.json`. Lihat [MDX & Komponen React](/guide/use-mdx/components) dan [Navigasi & footer](/guide/theme/navigation).
+3. **Sesuaikan tampilan** lewat token, aset, dan komponen tema. Lihat [Merek & gaya](/guide/theme/branding) dan [Ikhtisar tema](/guide/theme/overview).
+4. **Perbarui label bahasa Indonesia** di `i18n.json`. Lihat [Dokumentasi dua bahasa](/guide/theme/bilingual).
 
-```bash
-npm run preview
-```
+## Deploy
 
-## Langkah berikutnya
-
-- Pelajari cara menggunakan [MDX & Komponen React](/guide/use-mdx/components) di dokumentasi Anda.
-- Pelajari penyorotan sintaks dan penyorotan baris pada [Blok kode](/guide/use-mdx/code-blocks/).
-- Pelajari [Kontainer kustom](/guide/use-mdx/container) untuk tip, peringatan, dan lainnya.
-- Jelajahi [dokumentasi Rspress](https://rspress.rs/) lengkap untuk fitur lanjutan.
+`bun run build` menulis HTML statis, CSS, JS, dan file Markdown ke `doc_build/`. Unggah folder itu ke hosting statis mana pun.
