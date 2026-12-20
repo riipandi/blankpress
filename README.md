@@ -1,6 +1,6 @@
 # BlankPress
 
-<p align="center">
+<p>
   <a href="https://github.com/riipandi/blankpress/pulse">
     <img src="https://img.shields.io/badge/contributions-welcome-blue?style=flat-square" alt="Contribution welcome">
   </a>
@@ -12,10 +12,7 @@
   </a>
 </p>
 
-<p align="center">
-  A multilingual documentation starter template for <a href="https://rspress.rs/">Rspress</a> v2 (Rsbuild + React):<br>
-  a minimal custom theme, bilingual English/Indonesian content, and Markdown output for LLMs.
-</p>
+A multilingual documentation starter template for [Rspress](https://rspress.rs/) v2 (Rsbuild + React): a minimal custom theme, bilingual English/Indonesian content, and Markdown output for LLMs.
 
 ## Features
 
