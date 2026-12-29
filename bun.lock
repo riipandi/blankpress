@@ -6,7 +6,7 @@
       "name": "rspress-doc-template",
       "dependencies": {
         "@fontsource-variable/geom": "^6.0.1",
-        "@fontsource-variable/jetbrains-mono": "^5.3.1",
+        "@fontsource-variable/jetbrains-mono": "^6.0.1",
         "@rspress/core": "^2.2.1",
       },
       "devDependencies": {
@@ -31,7 +31,7 @@
 
     "@fontsource-variable/geom": ["@fontsource-variable/geom@6.0.1", "", {}, "sha512-Ih9Mfoc8zeivUN3CttA2ULxAkT1If9AdF9+4Q9LQa0CjrOZGn9XURTPBqiLsO7+9YjYlyr2cMqJyhvfiPH9/1g=="],
 
-    "@fontsource-variable/jetbrains-mono": ["@fontsource-variable/jetbrains-mono@5.3.1", "", {}, "sha512-vMT6GZLekHGSS+WxmiIcIiA7rStudDPKVMNezDVonS/8cVB12vyF0bhGAHWWBJuTq4c8VYf36/N+eMLhlPsQBg=="],
+    "@fontsource-variable/jetbrains-mono": ["@fontsource-variable/jetbrains-mono@6.0.1", "", {}, "sha512-pEUszzkFWBr/FrxImOcZTdfCiTFD1iZZzgQUfz78UpTJdCBpvJvixxseHjzBzlwPRW31JtKlJ8xT7jCurnUqOg=="],
 
     "@fumari/image-size": ["@fumari/image-size@0.1.1", "", {}, "sha512-iaiV2wyzJ4mW358NX4CX3yGit+WjKYzpaQ+rldK9BjL/5jFpeV6ruWnZVq7MEyMn3Gd0DLi8g/79NZAAQaGscw=="],
 
