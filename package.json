@@ -22,7 +22,7 @@
         "update-deps": "npm-check-updates --configFileName .ncurc.json"
     },
     "dependencies": {
-        "@fontsource-variable/geom": "^5.3.1",
+        "@fontsource-variable/geom": "^6.0.1",
         "@fontsource-variable/jetbrains-mono": "^5.3.1",
         "@rspress/core": "^2.2.1"
     },
